@@ -1,0 +1,48 @@
+{
+  "name": "ITCET-706 BI lab",
+  "dockerComposeFile": [
+    "../docker-compose.yml"
+  ],
+  "service": "spark",
+  "runServices": [
+    "postgres",
+    "spark"
+  ],
+  "workspaceFolder": "/workspace",
+  "shutdownAction": "stopCompose",
+  "forwardPorts": [
+    8888,
+    4040,
+    "postgres:5432",
+    "superset:8088"
+  ],
+  "portsAttributes": {
+    "8888": {
+      "label": "JupyterLab"
+    },
+    "4040": {
+      "label": "Spark UI"
+    },
+    "postgres:5432": {
+      "label": "PostgreSQL"
+    },
+    "superset:8088": {
+      "label": "Superset"
+    }
+  },
+  "hostRequirements": {
+    "cpus": 4,
+    "memory": "16gb"
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "ms-toolsai.jupyter",
+        "mtxr.sqltools",
+        "mtxr.sqltools-driver-pg"
+      ]
+    }
+  },
+  "remoteUser": "student"
+}

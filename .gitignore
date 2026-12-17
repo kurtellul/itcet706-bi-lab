@@ -1,0 +1,11 @@
+.env
+data/staging/*
+!data/staging/.gitkeep
+**/tmp/
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+.DS_Store
+spark-warehouse/
+metastore_db/
+derby.log

@@ -1,0 +1,4 @@
+customer_unique_id,city,state,extract_date
+c001,Rio De Janeiro,RJ,2018-03-01
+c003,Belo Horizonte,MG,2018-03-01
+c006,Recife,PE,2018-03-01

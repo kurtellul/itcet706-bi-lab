@@ -1,0 +1,7 @@
+jupyterlab==4.*
+pandas==2.*
+pyarrow
+matplotlib
+requests
+nbformat
+psycopg[binary]==3.*

@@ -1,0 +1,6 @@
+customer_unique_id,city,state,valid_from
+c001,Campinas,SP,2017-01-15
+c002,Rio De Janeiro,RJ,2017-02-03
+c003,Belo Horizonte,MG,2017-03-21
+c004,Curitiba,PR,2017-05-09
+c005,Salvador,BA,2017-06-30

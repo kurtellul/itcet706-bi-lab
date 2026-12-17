@@ -1,0 +1,73 @@
+# ITCET-706-2402 Business Intelligence and Reporting: course lab stack
+#
+#   docker compose up -d                      JupyterLab + PySpark and PostgreSQL
+#   docker compose --profile superset up -d   ... plus Apache Superset (Weeks 8-9)
+#   docker compose ps                         check that everything is running
+#   docker compose down                       stop (your data is kept)
+#
+# Settings come from .env (copy .env.example to .env). Ports are published on
+# 127.0.0.1 only, so the services are reachable from this computer and nowhere else.
+
+name: itcet706
+
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: ${PG_DB:-warehouse}
+      POSTGRES_USER: ${PG_USER:-bi}
+      POSTGRES_PASSWORD: ${PG_PASSWORD:-bi}
+    ports:
+      - "127.0.0.1:${PG_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${PG_USER:-bi} -d ${PG_DB:-warehouse}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+
+  spark:
+    build: ./docker/spark
+    image: itcet706/spark-lab:1.0
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      PG_HOST: postgres
+      PG_DB: ${PG_DB:-warehouse}
+      PG_USER: ${PG_USER:-bi}
+      PG_PASSWORD: ${PG_PASSWORD:-bi}
+      OLIST_DIR: /workspace/data/olist
+      STAGING_DIR: /workspace/data/staging
+      JUPYTER_TOKEN: ${JUPYTER_TOKEN:-}
+    ports:
+      - "127.0.0.1:8888:8888"   # JupyterLab
+      - "127.0.0.1:4040:4040"   # Spark UI (first Spark session)
+      - "127.0.0.1:4041:4041"   # Spark UI (second Spark session)
+    volumes:
+      - .:/workspace            # the whole repository, so your notebooks are saved on your computer
+    restart: unless-stopped
+
+  superset:
+    profiles: ["superset"]      # only starts with --profile superset
+    build: ./docker/superset
+    image: itcet706/superset:1.0
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      SUPERSET_SECRET_KEY: ${SUPERSET_SECRET_KEY:-change-this-course-only-secret}
+      SUPERSET_ADMIN_USER: ${SUPERSET_ADMIN_USER:-admin}
+      SUPERSET_ADMIN_PASSWORD: ${SUPERSET_ADMIN_PASSWORD:-admin}
+      WAREHOUSE_URI: postgresql+psycopg2://${PG_USER:-bi}:${PG_PASSWORD:-bi}@postgres:5432/${PG_DB:-warehouse}
+    ports:
+      - "127.0.0.1:8088:8088"
+    volumes:
+      - superset_home:/app/superset_home
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  superset_home:
