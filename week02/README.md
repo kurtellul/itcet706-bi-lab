@@ -1,4 +1,4 @@
-# Week 2 lab pack: a mini ETL pipeline
+# Week 2 Lab: ETL Concepts and SCD Type 2
 
 > **In the course repository** this folder is already in place, the Olist data goes in `data/olist`, and the
 > PostgreSQL JDBC driver is built into the lab image, so you can skip the set-up steps below and just
