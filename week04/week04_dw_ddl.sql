@@ -6,7 +6,7 @@
 
 CREATE SCHEMA IF NOT EXISTS dw;
 
-DROP TABLE IF EXISTS dw.fact_order_items;
+DROP TABLE IF EXISTS dw.fact_order_items CASCADE;   -- CASCADE: also drops marts built on it (Task 4 rebuilds them)
 DROP TABLE IF EXISTS dw.dim_date;
 DROP TABLE IF EXISTS dw.dim_customer;
 DROP TABLE IF EXISTS dw.dim_product;

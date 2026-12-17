@@ -11,3 +11,4 @@ metastore_db/
 derby.log
 # SQLTools scratch query files (VS Code)
 *.session.sql
+.pytest_cache/
