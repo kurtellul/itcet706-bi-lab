@@ -1,4 +1,4 @@
-# Week 7 lab: diagnostic analysis: why are some customers unhappy?
+# Week 7 Lab: Diagnostic Analysis
 
 ITCET-706-2402 Business Intelligence and Reporting · MCAST · Week 7
 
