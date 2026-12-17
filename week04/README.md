@@ -1,4 +1,4 @@
-# Week 4 lab: building the star schema and data marts
+# Week 4 Lab: Star Schema and Data Marts
 
 ITCET-706-2402 Business Intelligence and Reporting · MCAST · Week 4
 
