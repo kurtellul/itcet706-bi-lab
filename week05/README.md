@@ -1,4 +1,4 @@
-# Week 5 lab: a production ETL pipeline
+# Week 5 Lab: Production ETL Pipeline
 
 ITCET-706-2402 Business Intelligence and Reporting · MCAST · Week 5
 
