@@ -1,4 +1,4 @@
-# Week 1 lab: BI foundations and the course stack smoke test
+# Week 1 Lab: BI Foundations and Stack Smoke Test
 
 ITCET-706-2402 Business Intelligence and Reporting · MCAST · Week 1
 
