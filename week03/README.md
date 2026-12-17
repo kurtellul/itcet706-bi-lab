@@ -1,4 +1,4 @@
-# Week 3 lab pack: Spark architecture and data ingestion
+# Week 3 Lab: Spark Architecture and Data Ingestion
 
 > **In the course repository** this folder is already in place, the Olist data goes in `data/olist`, and the
 > PostgreSQL JDBC driver is built into the lab image, so you can skip the set-up steps below and just
