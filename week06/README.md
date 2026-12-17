@@ -1,4 +1,4 @@
-# Week 6 lab: deep data analysis at scale
+# Week 6 Lab: Deep Data Analysis
 
 ITCET-706-2402 Business Intelligence and Reporting · MCAST · Week 6
 
