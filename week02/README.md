@@ -1,9 +1,5 @@
 # Week 2 lab pack: a mini ETL pipeline
 
-> **In the course repository** this folder is already in place, the Olist data goes in `data/olist`, and the
-> PostgreSQL JDBC driver is built into the lab image, so you can skip the set-up steps below and just
-> `git pull`, then open the notebook in JupyterLab.
-
 ITCET-706-2402 Business Intelligence and Reporting · MCAST · Week 2
 
 ## What is in this pack
@@ -73,7 +69,7 @@ After running Parts 1–3 of `week02_scd_type2.sql`:
 | --- | --- | --- |
 | `ClassNotFoundException: org.postgresql.Driver` | JDBC driver not on Spark's classpath | Use the course image, allow the Maven download, or set `PG_JDBC_JAR` |
 | `Connection refused` to `postgres:5432` | Stack not running, or using `localhost` inside a container | `docker compose ps`; use host `postgres` inside containers |
-| `relation "staging.customers" does not exist` | Schema missing | `CREATE SCHEMA IF NOT EXISTS staging;` |
+| `relation "staging.customers_clean" does not exist` | Schema missing | `CREATE SCHEMA IF NOT EXISTS staging;` |
 | Spark settings ignored | A Spark session was already running | Restart the notebook kernel, then run from the top |
 | All timestamps are null | Schema does not match the file | Check column order and `TimestampType` in the schema |
 | Counts differ after the load | Write failed half-way, or rows were filtered | Re-run the load cell (it overwrites); check the rejects |
