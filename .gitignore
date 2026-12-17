@@ -12,3 +12,7 @@ derby.log
 # SQLTools scratch query files (VS Code)
 *.session.sql
 .pytest_cache/
+# Personal working copies of lab notebooks (never committed)
+*-Copy*.ipynb
+*_mine.ipynb
+my-work/

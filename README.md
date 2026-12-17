@@ -53,8 +53,9 @@ itcet706-bi-lab/
 Your own work is saved in this folder on your computer, because the folder is shared with the
 container. Save notebooks under the week folders, or in a folder of your own such as `my-work/`.
 
-Tip: to stop `git pull` clashing with your edits to a lab notebook, make a copy first
-(for example `week03_spark_ingestion_mine.ipynb`) and work in the copy.
+Tip: to stop `git pull` clashing with your edits to a lab notebook, work in a copy: in JupyterLab
+right-click the notebook → **Duplicate** (`…-Copy1.ipynb`), or save it as `…_mine.ipynb`, or keep your
+work in a `my-work/` folder. Git ignores all three, so your copies are never offered for commit.
 
 ## Troubleshooting
 
