@@ -1,5 +1,9 @@
 # Week 2 lab pack: a mini ETL pipeline
 
+> **In the course repository** this folder is already in place, the Olist data goes in `data/olist`, and the
+> PostgreSQL JDBC driver is built into the lab image, so you can skip the set-up steps below and just
+> `git pull`, then open the notebook in JupyterLab.
+
 ITCET-706-2402 Business Intelligence and Reporting · MCAST · Week 2
 
 ## What is in this pack
@@ -78,3 +82,6 @@ After running Parts 1–3 of `week02_scd_type2.sql`:
 
 The Olist dataset is published on Kaggle under CC BY-NC-SA 4.0 (non-commercial, share-alike).
 The two small CSV files in this pack are invented examples for teaching.
+
+---
+Previous: **Week 1**, BI foundations and the smoke test (`week01`). Next: **Week 3**, Spark architecture and data ingestion (`week03`).
