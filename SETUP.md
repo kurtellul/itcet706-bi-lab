@@ -27,8 +27,8 @@ Windows notes:
 
 Start **Docker Desktop** and wait until it says it is running.
 
-Optional: **VS Code** (https://code.visualstudio.com/) with the **Dev Containers** extension, if you
-prefer notebooks and SQL in one editor.
+Optional: **VS Code** with the **Dev Containers** extension, if you prefer notebooks, SQL and Git in
+one window instead of JupyterLab, DBeaver and a terminal. See **Option C** below.
 
 ### 2. Get the course repository
 
@@ -100,10 +100,75 @@ GitHub Pro or the Student Developer Pack). Stopped codespaces keep your files.
 
 ---
 
-## Option C: VS Code with a dev container (on your laptop)
+## Option C: VS Code (everything in one window)
 
-Needs Docker Desktop (step 1 of Option A). Open the cloned folder in VS Code and choose
-**Reopen in Container** when prompted. You get the same stack, with notebooks, Git and SQL inside VS Code.
+Uses the same containers as Option A, but you work entirely inside VS Code: notebooks, SQL, terminal
+and Git. You still need **Docker Desktop** (step 1 of Option A) and the cloned repository (step 2).
+
+### 1. Install
+
+- **VS Code**: https://code.visualstudio.com/
+- The **Dev Containers** extension by Microsoft (Extensions view, Ctrl + Shift + X, search `Dev Containers`).
+
+### 2. Open the repository in the container
+
+1. If you started the stack from a terminal, stop it first: `docker compose down`.
+2. In VS Code: **File → Open Folder** → choose your `itcet706-bi-lab` folder.
+3. If asked "Do you trust the authors of the files in this folder?", click **Trust Folder & Continue**.
+4. Click the blue **><** icon at the bottom-left corner → **Reopen in Container**.
+   The first time takes a few minutes while the images build.
+5. You are in the right place when the bottom-left corner reads **Dev Container: ITCET-706 BI lab**.
+   If it only shows **><**, you are still on your own computer: nothing will work until you reopen in the container.
+
+The extensions for Python, Jupyter and SQL install themselves inside the container. Ignore any offer
+to install Python or other tools on your own computer: everything runs in the container.
+
+### 3. Run a notebook
+
+1. Open `week01/week01_smoke_test.ipynb` from the Explorer.
+2. Click **Select Kernel** (top right) → **Python Environments** → **Python 3 (/usr/local/bin/python)**.
+3. Run cells with **Shift + Enter**, exactly as in JupyterLab.
+
+### 4. Connect to PostgreSQL with SQLTools (instead of DBeaver)
+
+1. Click the **database icon** on the left (SQLTools). If you cannot see it, press **F1** and run
+   **SQLTools: Add New Connection**.
+2. Choose **PostgreSQL** and fill in:
+
+| Field | Value |
+| --- | --- |
+| Connection name | `warehouse` |
+| Connect using | Server and Port |
+| Server address | **`postgres`** (not `localhost`: inside the container, localhost is the container itself) |
+| Port | `5432` |
+| Database | `warehouse` |
+| Username / password | `bi` / `bi` (choose **Save as plaintext in settings**: course-only credentials) |
+
+3. **Test Connection** → **Save Connection**. Expand the connection to see the schemas.
+
+### 5. Run SQL
+
+- **A quick query:** click the connection's **New SQL file** button, type a query, then click
+  **Run on active connection** above line 1, or press **Ctrl + E** twice. Results open in a tab on the right.
+- **A lab script** (for example `week04/week04_dw_ddl.sql`): open it, click **Attach file to …** above
+  line 1 and pick your connection, then **Run on active connection** to run the whole file.
+  To run one statement, select it and press **Ctrl + E** twice.
+- **Browse a table:** expand the schema → **Tables**, then click the magnifying glass next to a table.
+
+SQLTools saves quick queries as `*.session.sql` files in the repository folder. They are ignored by
+Git, so they never get committed.
+
+### 6. Everything else
+
+| Task | In VS Code |
+| --- | --- |
+| Terminal (already inside the container) | **Ctrl + `** |
+| Get the new week's lab | Source Control panel (Ctrl + Shift + G) → **⋯** → **Pull** |
+| Spark UI, Superset | **Ports** tab at the bottom → globe icon next to 4040 or 8088 |
+| Stop working | **File → Close Remote Connection**: VS Code stops the containers |
+
+One thing DBeaver does that SQLTools cannot: draw an **ER diagram** of the tables (Week 4, Task 1).
+Use DBeaver for that step, or skip it.
 
 ---
 
