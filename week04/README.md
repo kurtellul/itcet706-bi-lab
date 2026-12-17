@@ -52,3 +52,6 @@ dim_customer --- fact_order_items --- dim_product
 | `duplicate key value violates unique constraint` | The tables were not emptied first. Re-run the load cell: it truncates before appending |
 | `ModuleNotFoundError: olist_schemas` | The `week03` folder must be next to `week04` (it is, in the course repository) |
 | No PostgreSQL (Databricks fallback) | Set `WRITE_TO_POSTGRES=0`: the star is written to Parquet in `data/dw` and Task 4 is done in Spark SQL |
+
+---
+Previous: **Week 3**, Spark architecture and data ingestion (`week03`). Next: **Week 5**, production ETL pipelines (`week05`).
