@@ -63,3 +63,6 @@ echo $?                                                # 0 = success, 1 = failed
 | A run FAILED on "unknown members within limit" | Some rows did not find their product, seller or customer. Look at the batch in staging; raise `MAX_UNKNOWN_SHARE` in `config.py` only if the business agrees |
 | Every `run_next()` fails on the same month | The pipeline will not skip a broken batch: fix the cause, then run again |
 | `cannot drop table … other objects depend on it` | You have an old copy of the DDL: `git pull` (the scripts now use `CASCADE`) |
+
+---
+Previous: **Week 4**, building the star schema and data marts (`week04`). Next: **Week 6**, deep data analysis at scale (`week06`).
