@@ -85,10 +85,13 @@ open http://localhost:8088 and log in as `admin` / `admin`.
    **New with options**.
 3. Machine type: **4-core**. Create.
 4. Wait while it builds (5–10 minutes the first time). VS Code opens in the browser.
+   If it asks **"Do you trust the authors of the files in this folder?"**, click **Trust Folder & Continue**.
 5. The Olist files: if `data/olist` is empty, run `bash scripts/get_olist.sh` in the terminal.
 6. Open the **Ports** tab and click the globe next to **8888** for JupyterLab (and **4040** for the
    Spark UI when a notebook is running). Or open the notebooks directly in VS Code.
-7. Run `week01/week01_smoke_test.ipynb` as in step 5 above. For SQL, use the **SQLTools** extension
+   The `localhost` links in the README do not work in a codespace: always open services from the **Ports** tab.
+7. Run `week01/week01_smoke_test.ipynb` as in step 5 above. The codespace has its own empty database,
+   so create the schemas with the notebook cell in step 2. For SQL, use the **SQLTools** extension
    (already installed) with host `postgres`, port `5432`, database `warehouse`, user `bi`, password `bi`.
 
 **Stop your codespace when you finish** (Codespaces page → **⋯** → **Stop codespace**). Free accounts
