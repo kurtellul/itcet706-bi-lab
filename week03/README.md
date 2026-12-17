@@ -102,3 +102,6 @@ copy of the API's own output, which may include extra dates. Comparing the two i
 ## Data licence
 
 Olist Brazilian E-Commerce Public Dataset, CC BY-NC-SA 4.0 (Kaggle). For teaching use only.
+
+---
+Previous: **Week 2**, ETL concepts and types of analysis (`week02`). Next: **Week 4**, building the star schema and data marts (`week04`).
