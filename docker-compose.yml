@@ -30,7 +30,7 @@ services:
 
   spark:
     build: ./docker/spark
-    image: itcet706/spark-lab:1.0
+    image: itcet706/spark-lab:1.1
     depends_on:
       postgres:
         condition: service_healthy

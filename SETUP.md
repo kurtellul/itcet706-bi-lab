@@ -163,9 +163,16 @@ Git, so they never get committed.
 | Task | In VS Code |
 | --- | --- |
 | Terminal (already inside the container) | **Ctrl + `** |
-| Get the new week's lab | Source Control panel (Ctrl + Shift + G) → **⋯** → **Pull** |
+| Get the new week's lab | Source Control panel (Ctrl + Shift + G) → **⋯** → **Pull**, or `git pull` in the terminal |
 | Spark UI, Superset | **Ports** tab at the bottom → globe icon next to 4040 or 8088 |
 | Stop working | **File → Close Remote Connection**: VS Code stops the containers |
+
+If Source Control says the repository is "potentially unsafe" or "dubious ownership", click
+**Manage Unsafe Repositories** and trust the `/workspace` folder: this happens because the folder
+belongs to your own computer's user, not the container's.
+
+If you set up the course stack before this note was added and Source Control says Git is not found,
+press **F1** → **Dev Containers: Rebuild Container** once.
 
 One thing DBeaver does that SQLTools cannot: draw an **ER diagram** of the tables (Week 4, Task 1).
 Use DBeaver for that step, or skip it.

@@ -5,9 +5,9 @@ ARG SPARK_VERSION=4.1.2
 ARG PG_JDBC_VERSION=42.7.14
 ARG USER_UID=1000
 
-# Java 17 (supported by Spark 4), plus curl and the PostgreSQL command-line client
+# Java 17 (supported by Spark 4), plus curl, git (for VS Code's Source Control) and the PostgreSQL client
 RUN apt-get update \
- && apt-get install -y --no-install-recommends openjdk-17-jre-headless curl postgresql-client procps \
+ && apt-get install -y --no-install-recommends openjdk-17-jre-headless curl git postgresql-client procps \
  && rm -rf /var/lib/apt/lists/*
 
 COPY requirements.txt /tmp/requirements.txt
