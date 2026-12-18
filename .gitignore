@@ -16,3 +16,5 @@ derby.log
 *-Copy*.ipynb
 *_mine.ipynb
 my-work/
+# Assignment dataset (UCI Online Retail II): download it yourself, never commit it
+data/uci/
