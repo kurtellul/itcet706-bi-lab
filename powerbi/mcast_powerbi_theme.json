@@ -1,0 +1,20 @@
+{
+  "name": "MCAST ITCET-706",
+  "dataColors": ["#4154A5", "#D7AC46", "#6E77B9", "#000043", "#CDD3FF", "#7FB3A8", "#B07AA1", "#9AA0B4"],
+  "foreground": "#000043",
+  "background": "#FFFFFF",
+  "tableAccent": "#4154A5",
+  "good": "#4154A5",
+  "neutral": "#CDD3FF",
+  "bad": "#D7AC46",
+  "maximum": "#000043",
+  "center": "#6E77B9",
+  "minimum": "#CDD3FF",
+  "null": "#B8B8C8",
+  "textClasses": {
+    "title": { "fontFace": "Segoe UI Semibold", "fontSize": 14, "color": "#000043" },
+    "header": { "fontFace": "Segoe UI Semibold", "fontSize": 12, "color": "#000043" },
+    "label": { "fontFace": "Segoe UI", "fontSize": 10, "color": "#333344" },
+    "callout": { "fontFace": "Segoe UI Semibold", "fontSize": 28, "color": "#000043" }
+  }
+}

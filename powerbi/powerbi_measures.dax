@@ -1,0 +1,108 @@
+// =====================================================================================================
+// Power BI supplement: DAX measures for the Olist model
+// ITCET-706-2402 Business Intelligence and Reporting
+//
+// How to use: in Power BI Desktop, select the table "_Measures" (see the lab guide, Part D),
+// then Home -> New measure, and paste ONE measure at a time (name = expression).
+// Table names assume you renamed the queries as in the lab guide:
+//   fact_order_items, fact_order_review, dim_date, dim_customer, dim_product, dim_seller, freshness
+//
+// Rules from the unit, now in DAX:
+//   - Define each KPI ONCE as a measure (the semantic layer, Week 8).
+//   - Rates are DIVIDE(sum of numerator, sum of denominator), never an average of rates (Week 4).
+//   - DIVIDE() returns BLANK instead of an error when the denominator is 0 (like NULLIF in SQL).
+// =====================================================================================================
+
+
+// ---------------------------------------------------------------- Sales (fact_order_items)
+
+// Item prices of orders that are real sales (not cancelled or unavailable), without freight (Week 6)
+Revenue =
+CALCULATE (
+    SUM ( fact_order_items[price] ),
+    NOT fact_order_items[order_status] IN { "canceled", "unavailable" }
+)
+
+// Orders = distinct order ids, NOT rows (one order can have several items)
+Orders =
+CALCULATE (
+    DISTINCTCOUNT ( fact_order_items[order_id] ),
+    NOT fact_order_items[order_status] IN { "canceled", "unavailable" }
+)
+
+// Average order value: a ratio of two measures
+AOV = DIVIDE ( [Revenue], [Orders] )
+
+// Customers = real people (customer_unique_id), only those with sales in the current filter.
+// Passing the fact table to CALCULATE keeps only dimension rows that have matching facts.
+Customers =
+CALCULATE (
+    DISTINCTCOUNT ( dim_customer[customer_unique_id] ),
+    fact_order_items
+)
+
+
+// ---------------------------------------------------------------- Delivery (fact_order_items)
+
+Delivered Items =
+CALCULATE (
+    COUNTROWS ( fact_order_items ),
+    fact_order_items[order_status] = "delivered",
+    NOT ISBLANK ( fact_order_items[delivery_days] )
+)
+
+Late Items =
+CALCULATE ( [Delivered Items], fact_order_items[is_late] = TRUE () )
+
+// Late rate = late / delivered, from the parts (Week 4), so it is right at every level
+Late Rate = DIVIDE ( [Late Items], [Delivered Items] )
+
+// Role-playing date: count deliveries by the date they were DELIVERED, not purchased.
+// The relationship delivered_date_key -> dim_date is INACTIVE; USERELATIONSHIP switches it on here.
+Delivered Items by Delivery Date =
+CALCULATE (
+    [Delivered Items],
+    USERELATIONSHIP ( fact_order_items[delivered_date_key], dim_date[date_key] )
+)
+
+
+// ---------------------------------------------------------------- Reviews (fact_order_review)
+
+Reviewed Orders = SUM ( fact_order_review[is_reviewed] )
+
+Detractors = SUM ( fact_order_review[is_detractor] )
+
+Detractor Rate = DIVIDE ( [Detractors], [Reviewed Orders] )
+
+// What-if (Week 7): the detractor rate if every order were rated like on-time orders. An UPPER limit.
+Detractor Rate if On Time =
+CALCULATE (
+    [Detractor Rate],
+    fact_order_review[delivery_outcome] = "on time"
+)
+
+
+// ---------------------------------------------------------------- Time intelligence (needs dim_date marked as date table)
+
+Revenue Previous Month =
+CALCULATE ( [Revenue], DATEADD ( dim_date[full_date], -1, MONTH ) )
+
+Revenue MoM % =
+DIVIDE ( [Revenue] - [Revenue Previous Month], [Revenue Previous Month] )
+
+Revenue Same Month Last Year =
+CALCULATE ( [Revenue], SAMEPERIODLASTYEAR ( dim_date[full_date] ) )
+
+Revenue YTD =
+TOTALYTD ( [Revenue], dim_date[full_date] )
+
+
+// ---------------------------------------------------------------- Trust (Week 8)
+
+Data Loaded Up To =
+"Data loaded up to " & FORMAT ( MAX ( freshness[data_loaded_up_to] ), "d mmm yyyy" )
+
+// A title that changes with the slicers: shows the period the reader is looking at
+Period Shown =
+"Purchases " & FORMAT ( MIN ( dim_date[full_date] ), "mmm yyyy" )
+    & " to " & FORMAT ( MAX ( dim_date[full_date] ), "mmm yyyy" )
