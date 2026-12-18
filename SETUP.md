@@ -48,7 +48,7 @@ bash scripts/check_env.sh                                        # macOS, Linux,
 powershell -ExecutionPolicy Bypass -File scripts\check_env.ps1   # Windows PowerShell
 ```
 
-Fix anything marked **FIX**. If the Olist data is missing, run `scripts/get_olist.sh`
+Fix anything marked **FIX** (for Docker memory, see [Memory](#memory-docker-needs-at-least-4-gb)). If the Olist data is missing, run `scripts/get_olist.sh`
 (or `scripts\get_olist.ps1`).
 
 ### 4. Start the stack
@@ -176,6 +176,44 @@ press **F1** → **Dev Containers: Rebuild Container** once.
 
 One thing DBeaver does that SQLTools cannot: draw an **ER diagram** of the tables (Week 4, Task 1).
 Use DBeaver for that step, or skip it.
+
+---
+
+## Memory: Docker needs at least 4 GB
+
+Spark, JupyterLab and PostgreSQL share the memory Docker gives them. With too little, Spark is killed in
+the middle of a cell and the notebook shows **"Answer from Java side is empty"** or **"Connection refused"**.
+
+**1. Check how much memory Docker has** (PowerShell, Terminal or Git Bash):
+
+```bash
+docker run --rm alpine free -m
+```
+
+The `total` on the `Mem:` line is in MB. Below about 3,500 means Docker has too little.
+
+**2. Give Docker more memory** (about half of your computer's RAM: 4 GB on an 8 GB laptop, 6–8 GB on 16 GB):
+
+- **Docker Desktop → Settings → Resources → Advanced:** if there is a **Memory** slider, move it and click
+  **Apply & restart**.
+- **Windows without a slider** (Docker uses WSL 2): create a file named `.wslconfig` in your user folder
+  (`C:\Users\<you>\.wslconfig`) containing:
+
+  ```
+  [wsl2]
+  memory=6GB
+  swap=4GB
+  ```
+
+  Then run `wsl --shutdown` in PowerShell, start Docker Desktop again, and check with step 1.
+
+**3. Match Spark to it.** In your `.env` file (copy of `.env.example`), set `SPARK_DRIVER_MEMORY` to about half of
+Docker's memory: `1g` (the default, for 2 GB), `2g` for 4 GB, `3g` for 8 GB or more. Then `docker compose up -d`
+and restart the notebook's kernel.
+
+**Also:** shut down notebooks you are not using (JupyterLab → *Running Terminals and Kernels* → **Shut Down All**):
+each notebook that started Spark keeps its own Spark running. Stop Superset when you do not need it
+(`docker compose stop superset`). With 8 GB of RAM or less, Codespaces (Option B) is a good alternative.
 
 ---
 

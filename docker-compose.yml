@@ -42,6 +42,9 @@ services:
       OLIST_DIR: /workspace/data/olist
       STAGING_DIR: /workspace/data/staging
       JUPYTER_TOKEN: ${JUPYTER_TOKEN:-}
+      # Spark settings from the repository (docker/spark/spark-defaults.conf), and Spark's memory from .env
+      SPARK_CONF_DIR: /workspace/docker/spark
+      SPARK_DRIVER_MEMORY: ${SPARK_DRIVER_MEMORY:-1g}
     ports:
       - "127.0.0.1:8888:8888"   # JupyterLab
       - "127.0.0.1:4040:4040"   # Spark UI (first Spark session)

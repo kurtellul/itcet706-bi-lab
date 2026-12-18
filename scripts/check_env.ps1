@@ -15,6 +15,12 @@ if (Get-Command docker -ErrorAction SilentlyContinue) {
 
 wsl --status *> $null; if ($LASTEXITCODE -eq 0) { Pass "WSL 2 available" } else { Fix "WSL 2 not found: run 'wsl --install' as administrator, then restart" }
 
+docker info *> $null
+if ($LASTEXITCODE -eq 0) {
+  $dmem = [math]::Round((docker info --format '{{.MemTotal}}') / 1GB, 1)
+  if ($dmem -ge 3.5) { Pass "Docker memory: $dmem GB" } else { Fix "Docker memory: only $dmem GB (4 GB or more recommended; see SETUP.md, 'Memory')" }
+}
+
 $drive = (Get-Location).Drive
 $free = [math]::Floor($drive.Free / 1GB)
 if ($free -ge 10) { Pass "Disk: $free GB free" } else { Fix "Disk: only $free GB free (need about 10 GB)" }
