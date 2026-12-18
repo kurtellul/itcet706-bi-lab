@@ -50,3 +50,6 @@ needs that table. Reloading the table drops the `marts.v_orders` view: run the f
 | Review row count is not 99,224 | The CSV was read without `multiLine` and `escape`: use the cell as given |
 | `relation "marts.v_orders" does not exist` in the SQL file | Run statement 0 (`CREATE OR REPLACE VIEW marts.v_orders …`) again |
 | `read with psycopg (fallback)` in the first cells | Spark did not find the JDBC driver; results are the same, only slower |
+
+---
+Previous: **Week 6**, deep data analysis (`week06`). Next: **Week 8**, visualisation principles and Superset (`week08`).

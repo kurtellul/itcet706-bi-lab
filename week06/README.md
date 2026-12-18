@@ -42,3 +42,6 @@ No model is trained anywhere: segments come from transparent rules.
 | `read with psycopg (fallback)` in the first cell | Spark did not find the JDBC driver; results are the same, only slower on very big data |
 | A chart does not appear | Re-run the cell; in VS Code make sure the kernel is the container's Python |
 | The cohort table is mostly empty | Expected: very few Olist customers come back (that is the insight!) |
+
+---
+Previous: **Week 5**, production ETL pipelines (`week05`). Next: **Week 7**, diagnostic analysis (`week07`).
