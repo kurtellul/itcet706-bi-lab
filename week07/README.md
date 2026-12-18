@@ -1,6 +1,6 @@
 # Week 7 Lab: Diagnostic Analysis
 
-ITCET-706-2402 Business Intelligence and Reporting · MCAST · Week 7
+ITCET-706-2402 Business Intelligence and Reporting · MCAST · Week 7 · LO3: deep data analysis
 
 > **In the course repository** this folder arrives with `git pull`. It needs:
 > - the warehouse built by the **Week 5** pipeline, loaded up to 2018-12-31
