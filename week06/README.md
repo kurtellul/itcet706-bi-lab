@@ -1,6 +1,6 @@
 # Week 6 Lab: Deep Data Analysis
 
-ITCET-706-2402 Business Intelligence and Reporting · MCAST · Week 6
+ITCET-706-2402 Business Intelligence and Reporting · MCAST · Week 6 · LO3: deep data analysis
 
 > **In the course repository** this folder arrives with `git pull`. It reads the warehouse built by the
 > **Week 5** pipeline: make sure it is loaded up to 2018-12-31 (`python -m pipeline.run --until 2018-12-31`
