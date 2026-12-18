@@ -38,6 +38,7 @@ ITCET-706-2402 Business Intelligence and Reporting · MCAST · Week 8
 | `relation "marts.v_dashboard_orders" does not exist` | Run `week08_dashboard_datasets.sql` |
 | The view disappeared after re-running Week 7 Task 1 | That task drops `dw.fact_order_review` with `CASCADE`: run `week08_dashboard_datasets.sql` again |
 | Review charts are empty | Run Week 7 Task 1 (it loads the reviews), then this week's SQL file again |
+| Week 9 story views disappeared after re-running this file | It drops `v_dashboard_orders` with `CASCADE`: run `week09_story_datasets.sql` again |
 | Superset does not open | Wait 2–4 minutes after the first start; `docker compose logs superset` |
 | More Superset problems | See the troubleshooting table at the end of `week08_superset_lab.md` |
 

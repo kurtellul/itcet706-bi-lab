@@ -32,7 +32,8 @@ CREATE TABLE IF NOT EXISTS dw.fact_order_review (
 --    Flags are 0/1 integers so that Superset metrics can ADD them up:
 --    a rate is then SUM(flag) / SUM(denominator flag): ratios built from parts, as in Week 4.
 -- -----------------------------------------------------------------------------------------------------
-DROP VIEW IF EXISTS marts.v_dashboard_orders;
+-- CASCADE also drops the Week 9 story views built on this one: run week09_story_datasets.sql again afterwards.
+DROP VIEW IF EXISTS marts.v_dashboard_orders CASCADE;
 
 CREATE VIEW marts.v_dashboard_orders AS
 WITH items AS (
